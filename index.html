@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的網頁冒險</title>
+    <style>
+        body { 
+            background: #222; 
+            color: #fff; 
+            font-family: 'Microsoft JhengHei', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            text-align: center; 
+        }
+        .container { 
+            background: #333; 
+            padding: 30px; 
+            border-radius: 15px; 
+            width: 90%; 
+            max-width: 600px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        h1 { margin-bottom: 20px; font-size: 1.5rem; line-height: 1.5; }
+        button { 
+            background: #4CAF50; 
+            color: white; 
+            border: none; 
+            padding: 12px 24px; 
+            margin: 10px; 
+            cursor: pointer; 
+            border-radius: 8px; 
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        button:hover { background: #45a049; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="text">故事載入中...</h1>
+        <div id="options"></div>
+    </div>
+
+    <script>
+        // --- 這裡是遊戲劇本區 (你可以隨意修改這裡的文字) ---
+        const story = [
+            { 
+                id: 1, 
+                text: "你在一個陰森的地下城醒來。你的眼前有兩扇門。", 
+                options: [
+                    { t: "打開左邊的木門", next: 2 }, 
+                    { t: "打開右邊的鐵門", next: 3 }
+                ] 
+            },
+            { 
+                id: 2, 
+                text: "木門後是一個寶箱！你打開寶箱，發現裡面裝滿了金幣！(勝利結局)", 
+                options: [
+                    { t: "重新開始", next: 1 }
+                ] 
+            },
+            { 
+                id: 3, 
+                text: "鐵門後是一隻飢餓的史萊姆！你被黏住了，動彈不得...(失敗結局)", 
+                options: [
+                    { t: "再試一次", next: 1 }
+                ] 
+            }
+        ];
+        // ------------------------------------------------
+
+        function show(id) {
+            const node = story.find(n => n.id === id);
+            document.getElementById('text').innerText = node.text;
+            const optDiv = document.getElementById('options');
+            optDiv.innerHTML = '';
+            node.options.forEach(o => {
+                const btn = document.createElement('button');
+                btn.innerText = o.t;
+                btn.onclick = () => show(o.next);
+                optDiv.appendChild(btn);
+            });
+        }
+        // 啟動遊戲
+        show(1);
+    </script>
+</body>
+</html>
